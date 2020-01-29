@@ -1,1 +1,1 @@
-Welcome to the Tech-Journal wiki!
+Welcome to Alex's Tech-Journal wiki!
