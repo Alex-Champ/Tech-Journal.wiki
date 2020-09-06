@@ -2,10 +2,10 @@
 |Name/Interface (Location)|IP Address|
 | ------------- | ------------- |
 |vyos1-eth0 (wan)|10.0.17.10|
-|vyos1-eth1 (wan)|10.0.5.2/24|
+|vyos1-eth1 (lan)|10.0.5.2/24|
 |xubuntu-wan (wan)|10.0.17.30|
 |vyos2-eth0 (wan)|10.0.17.50|
-|vyos2-eth1 (wan)|10.0.5.3/24|
+|vyos2-eth1 (lan)|10.0.5.3/24|
 |Virtual IP (wan)|10.0.17.70|
 |web01 (lan)|10.0.5.100|
 |xubuntu-lan (lan)|10.0.5.6|
