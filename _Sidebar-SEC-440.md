@@ -1,1 +1,1 @@
-hello
+This is for SEC 440 Tech Journal
