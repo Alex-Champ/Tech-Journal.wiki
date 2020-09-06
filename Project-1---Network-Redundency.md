@@ -27,3 +27,10 @@
 |OPT|10.0.6.0/24|
 |LAN|10.0.5.0/24|
 |DMZ|10.0.4.0/24|
+
+# Configuration
+## vyos1-alexander.marvi
+
+
+## vyos2-alexander.marvi
+# Issues Faced
