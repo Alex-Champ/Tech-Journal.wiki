@@ -8,7 +8,8 @@
 |vyos2 |eth0|wan|10.0.17.50|
 |vyos2 |eth1|lan|10.0.5.3/24|
 |vyos2 |eth2|opt|10.0.6.3/24|
-|Virtual IP|-|wan|10.0.17.70|
+|lan virtual IP|eth0|wan|10.0.17.70|
+|wan virtual IP|eth1|lan|10.0.5.1|
 |web01|-|lan|10.0.5.100|
 |xubuntu-lan|-|lan|10.0.5.6|
 |ad1|-|lan|10.0.5.5|
@@ -43,20 +44,43 @@
 ## vyos2-alexander.marvi
 
 
-## web01
+## web01-alexander.marvi
+### Network Configuration
+nmtui
+- Address: 10.0.5.100/24
+- Gateway: 10.0.5.1
+- DNS Servers: 10.0.5.1
+systemctl restart NetworkManager
+
+### MFA Configuration (Duo)
 
 
-## Xbuntu-WAN
+### SSHD Configuration
 
-## XUbuntu-LAN
+useradd alex
+passwd alex
+### Web Server Configuration
 
+
+## xbuntu-wan-alexander.marvi
+### Network Configuration
+
+## xubuntu-lan-alexander.marvi
+### Network Configuration
 
 # Tests Ran
 |Box Running Test|Test Description|Commands Ran|
 |------------- |------------- |------------- |
-
-
-
+|xubuntu-wan-alexander.marvi||
+|xubuntu-wan-alexander.marvi||
+|xubuntu-wan-alexander.marvi||
+|xubuntu-wan-alexander.marvi||
+|xubuntu-wan-alexander.marvi||
+|xubuntu-lan-alexander.marvi||
+|xubuntu-lan-alexander.marvi||
+|VSphere||
+|xubuntu-lan-alexander.marvi||
+|xubuntu-lan-alexander.marvi||
 
 ## Demo
 https://drive.google.com/file/d/1UwjgTPJNsC4H7XUePCtLnO-Ux__kzglQ/view
