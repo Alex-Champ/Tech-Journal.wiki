@@ -1,19 +1,27 @@
 ## Network Assignments
-|Name/Interface (Location)|IP Address|
-| ------------- | ------------- |
-|vyos1-eth0 (wan)|10.0.17.10|
-|vyos1-eth1/eth2 (lan)|10.0.5.2/24|
-|xubuntu-wan (wan)|10.0.17.30|
-|vyos2-eth0 (wan)|10.0.17.50|
-|vyos2-eth1/eth2 (lan)|10.0.5.3/24|
-|Virtual IP (wan)|10.0.17.70|
-|web01 (lan)|10.0.5.100|
-|xubuntu-lan (lan)|10.0.5.6|
-|ad1 (lan)|10.0.5.5|
-|wks1 (lan)|range(.150-.200)|
-|fs1 (lan)|10.0.5.7|
-|vrid for vyos-eth0 (if used)|150|
-|vrrp group for vyos-eth0 (if used)|wangroup0|
+|Name | Interface | Network |IP Address|
+| ------------- | ------------- |------------- | ------------- |
+|vyos1 |eth0|wan|10.0.17.10|
+|vyos1 |eth1|lan|10.0.5.2/24|
+|vyos1 |eth2|opt|10.0.6.2/24|
+|xubuntu-wan|-|wan|10.0.17.30|
+|vyos2 |eth0|wan|10.0.17.50|
+|vyos2 |eth1|lan|10.0.5.3/24|
+|vyos2 |eth2|opt|10.0.6.3/24|
+|Virtual IP|-|wan|10.0.17.70|
+|web01|-|lan|10.0.5.100|
+|xubuntu-lan|-|lan|10.0.5.6|
+|ad1|-|lan|10.0.5.5|
+|wks1|-|lan|range(.150-.200)|
+|fs1|-|lan|10.0.5.7|
+
+
+## VRRP Group Designations
+|VRRP Group Name|Interface|VRID|
+| ------------- | ------------- |------------- | 
+|wangroup0|eth0|150|
+|langroup0|eth1|160|
+|optgroup0|eth2|170|
 
 ## Port Forwarding on vyosX(WAN) TCP/Port
 |Source Port|Destination Machine|Destination Port|
@@ -33,4 +41,23 @@
 
 
 ## vyos2-alexander.marvi
+
+
+## web01
+
+
+## Xbuntu-WAN
+
+## XUbuntu-LAN
+
+
+# Tests Ran
+|Box Running Test|Test Description|Commands Ran|
+|------------- |------------- |------------- |
+
+
+
+
+## Demo
+https://drive.google.com/file/d/1UwjgTPJNsC4H7XUePCtLnO-Ux__kzglQ/view
 # Issues Faced
