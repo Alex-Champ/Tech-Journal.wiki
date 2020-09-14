@@ -39,10 +39,10 @@
 
 # Configuration
 ## vyos1-alexander.marvi
-
+[Vyos 1 Configuration Boot File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%201%20Files/vyos1-config.boot)
 
 ## vyos2-alexander.marvi
-
+[Vyos 2 Configuration Boot File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%201%20Files/vyos2-config.boot)
 
 ## web01-alexander.marvi
 ### Network Configuration
@@ -53,9 +53,12 @@ nmtui
 systemctl restart NetworkManager
 
 ### MFA Configuration (Duo)
-
+[Duo Login Configuration File (Sanitized of Creds)](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%201%20Files/web01-login_duo.conf)
 
 ### SSHD Configuration
+
+[SSH Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%201%20Files/web01-sshd_config)
+
 
 useradd alex
 passwd alex
