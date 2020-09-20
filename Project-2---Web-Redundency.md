@@ -8,9 +8,13 @@
 |vyos2 |eth0|wan|10.0.17.50|
 |vyos2 |eth1|lan|10.0.5.3/24|
 |vyos2 |eth2|opt|10.0.6.3/24|
-|lan virtual IP|eth0|wan|10.0.17.70|
-|wan virtual IP|eth1|lan|10.0.5.1|
+|wan virtual IP|eth0|wan|10.0.17.70|
+|lan virtual IP|eth1|lan|10.0.5.1|
+|opt virtual IP|eth2|opt|10.0.6.10|
 |web01|-|lan|10.0.5.100|
+|web02|-|lan|10.0.5.101|
+|ha01|-|opt|10.0.6.11|
+|ha02|-|opt|10.0.6.12|
 |xubuntu-lan|-|lan|10.0.5.6|
 |ad1|-|lan|10.0.5.5|
 |wks1|-|lan|range(.150-.200)|
