@@ -15,6 +15,7 @@
 |web02|-|lan|10.0.5.101|
 |ha01|-|opt|10.0.6.11|
 |ha02|-|opt|10.0.6.12|
+|ha virtual IP|-|opt|10.0.6.20|
 |xubuntu-lan|-|lan|10.0.5.6|
 |ad1|-|lan|10.0.5.5|
 |wks1|-|lan|range(.150-.200)|
