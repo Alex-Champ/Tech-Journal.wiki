@@ -50,66 +50,53 @@
 [Vyos 2 Configuration Boot File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/vyos2-config.boot)
 
 ## web01-alexander.marvi
+### Setup Apache Webpage and Hostname
+`nmtui`
+* Hostname: web01-alexander
+
+`vim /var/www/html/index.html/index.html`
+* web01-alexander
+
+`reboot`
+
+## web02-alexander
 ### Network Configuration
-nmtui
-* Address: 10.0.5.100/24
-* Gateway: 10.0.5.1
-* DNS Servers: 10.0.5.1
+Set VSphere Network Interface to LAN-Alexander
 
-systemctl restart NetworkManager
-
-### MFA Configuration (Duo)
-Create an account on Duo's admin panel
-* https://admin.duosecurity.com/login?next=%2F
-
-Install Dependencies
-* yum install openssl-devel
-* yum groupinstall "Development Tools"
-
-Install and Compile Duo
-* wget https://dl.duosecurity.com/duo_unix-latest.tar.gz
-* tar zxf duo_unix-latest.tar.gz
-* cd duo_unix-1.11.4
-* ./configure --prefix=/usr && make && sudo make install
-
-Fill out Integration Key(ikey), Secret Key, and API Hostname in login_duo.conf
-[Duo Login Configuration File (Sanitized of Creds)](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%201%20Files/web01-login_duo.conf)
-
-Register the phone to web01 by following the link provided with the following command
-* /usr/sbin/login_duo
-
-Add the following line to sshd_config to force MFA
-* ForceCommand /usr/sbin/login_duo
-
-### SSHD Configuration
-Disabled RootLogin and Forced Duo to Run whenever a login attempt is made
-[SSH Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%201%20Files/web01-sshd_config)
-
-Create a new user as an alternative login to root since it was disabled
-* useradd alex
-* passwd alex
-
-### Web Server Configuration
-* yum install -y httpd
-* systemctl enable httpd
-* systemctl start httpd
-
-## xbuntu-wan-alexander.marvi
-### Network Configuration
-nmtui
+`nmtui`
 * IP Address: 10.0.17.30
 * Gateway: 10.0.17.2
 * DNS Server: 10.0.17.2
+* Hostname: web02-alexander
 
-systemctl restart NetworkManager
-## xubuntu-lan-alexander.marvi
+`reboot`
+
+### Setup Apache Webpage
+
+`yum install -y httpd`
+
+`sudo systemctl enable httpd`
+
+`vim /var/www/html/index.html/index.html`
+* web02-alexander
+
+`firewall-cmd --permanent --add-port=80/tcp`
+
+`firewall-cmd --reload `
+
+`reboot`
+
+## ha1-alexander
 ### Network Configuration
-nmtui
-* IP Address: 10.0.5.6
-* Gateway: 10.0.5.1
-* DNS Server: 10.0.5.1
+Set VSphere Network Interface to OPT-Alexander
 
-systemctl restart NetworkManager
+`sudo vim /etc/netplan/50-cloud-init.yaml`
+
+[Netplan Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/ha1-50-cloud-init.yaml)
+
+`sudo netplan apply`
+
+### Keepalived
 # Tests Ran
 |Box Running Test|Test Description|Commands Ran|
 |------------- |------------- |------------- |
