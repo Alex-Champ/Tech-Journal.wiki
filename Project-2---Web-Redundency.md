@@ -191,6 +191,16 @@ The Following Configuration is necessary to allow linux services to bind to sock
 https://drive.google.com/file/d/1cfnmtg8bqX_LZEwk-BNLovJfx7Kma2yK/view
 
 # Issues Faced
-## <Insert>
+## Bound two different pieces (Stats and frontend) of HAProxy both to 10.0.6.10:80
 ### Problem
+When trying to reach out to the web servers on the Xubuntu-wan box, I would receive 503 service unavailable errors at seemingly random times with greater chances of failure if sent fast. Upon investigation, using the command `netstat -tulpn | grep 80` I was able to deduce HAProxy was listening on port 80 on the same virtual IP address twice at the same time.
+
 ### Solution
+Changing the configurations in haproxy.cfg, I was able to reassigned the stat listener to 10.0.6.x:80 depending on the local IP address of the ha-0x box, so each box only listened on the correct socket once.
+
+## Secondary instance of HAProxy crashing on launch if the Primary instance was already on.
+### Problem
+When trying to launch any instance of both HAProxy services across the two high availability boxes, the second instance that was commanded to boot up would always fail. This was found to be because, by default, linux doesn't allow services to bind to sockets which the IP address does not exist for locally.
+
+### Solution
+Going into the `/etc/sysctl.conf` the line `net.ipv4.ip_nonlocal_bind=1` could be added so even if the virtual ip address was not currently assigned to the box trying to start HAProxy, it would successfully launch and take over when the master is shut down.
