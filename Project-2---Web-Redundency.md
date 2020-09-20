@@ -44,10 +44,10 @@
 
 # Configuration
 ## vyos1-alexander.marvi
-[Vyos 1 Configuration Boot File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%201%20Files/vyos1-config.boot)
+[Vyos 1 Configuration Boot File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/vyos1-config.boot)
 
 ## vyos2-alexander.marvi
-[Vyos 2 Configuration Boot File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%201%20Files/vyos2-config.boot)
+[Vyos 2 Configuration Boot File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/vyos2-config.boot)
 
 ## web01-alexander.marvi
 ### Network Configuration
@@ -122,7 +122,7 @@ systemctl restart NetworkManager
 |xubuntu-wan|curl vyos virtual ip twice to show ha02 taking over|curl http://10.0.17.70|
 
 ## Demo
-<Insert>
+https://drive.google.com/file/d/1cfnmtg8bqX_LZEwk-BNLovJfx7Kma2yK/view
 
 # Issues Faced
 ## <Insert>
