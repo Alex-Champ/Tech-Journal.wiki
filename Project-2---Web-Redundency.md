@@ -10,12 +10,12 @@
 |vyos2 |eth2|opt|10.0.6.3/24|
 |wan virtual IP|eth0|wan|10.0.17.70|
 |lan virtual IP|eth1|lan|10.0.5.1|
-|opt virtual IP|eth2|opt|10.0.6.10|
+|opt virtual IP|eth2|opt|10.0.6.1|
 |web01|-|lan|10.0.5.100|
 |web02|-|lan|10.0.5.101|
 |ha01|-|opt|10.0.6.11|
 |ha02|-|opt|10.0.6.12|
-|ha virtual IP|-|opt|10.0.6.20|
+|ha virtual IP|-|opt|10.0.6.10|
 |xubuntu-lan|-|lan|10.0.5.6|
 |ad1|-|lan|10.0.5.5|
 |wks1|-|lan|range(.150-.200)|
