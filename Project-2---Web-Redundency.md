@@ -113,20 +113,13 @@ systemctl restart NetworkManager
 # Tests Ran
 |Box Running Test|Test Description|Commands Ran|
 |------------- |------------- |------------- |
-|xubuntu-wan|curl eth0 on vyos1 (should work when primary in vrrp group)|curl http://10.0.17.10|
-|xubuntu-wan|curl eth0 on vyos2 (should fail as secondary in vrrp group)|curl http://10.0.17.50|
-|xubuntu-wan|curl eth0 on vrrp (should work regardless of vyos1 or vyos2 being down)|curl http://10.0.17.70|
-|xubuntu-wan|Examine local arp table for vrrp pointing to active vyos box (Intially vyos1)|arp -a|
-|xubuntu-wan|SSH into web01 via port forward on vrrp (Will prompt for Duo MFA Push Notification)|ssh alex@10.0.17.70|
-|xubuntu-lan|Examine arp tables to determine the gateway matches the primary vyos MAC address|arp -a|
-|xubuntu-lan|Run tracepath to examine physical route and see vyos1 routing to champlain.edu|tracepath -m 3 champlain.edu|
-|VSphere|Takedown Vyos1 to have vyos2 take over the virtual routing|-|
-|xubuntu-wan|curl eth0 on vyos1 (should fail as it is not currently active)|curl http://10.0.17.10|
-|xubuntu-wan|curl eth0 on vyos2 (should work when primary in vrrp group)|curl http://10.0.17.50|
-|xubuntu-wan|curl eth0 on vrrp (should still work regardless of vyos1 or vyos2 being down)|curl http://10.0.17.70|
-|xubuntu-wan|Examine local arp table for vrrp pointing to active vyos box (vyos2)|arp -a|
-|xubuntu-lan|Examine arp tables to determine the gateway matches the primary vyos MAC address|arp -a|
-|xubuntu-lan|Run tracepath to examine physical route and see vyos2 routing to champlain.edu|tracepath -m 3 champlain.edu|
+|xubuntu-wan|curl vyos virtual ip twice to show roundrobin |curl http://10.0.17.70|
+|VSphere|Bring Down Vyos1 Network Adapters|-|
+|xubuntu-wan|curl vyos virtual ip twice to show vyos02 taking over|curl http://10.0.17.70|
+|VSphere|Bring Down web01 Network Adapters|-|
+|xubuntu-wan|curl vyos virtual ip twice to show web02 taking over|curl http://10.0.17.70|
+|VSphere|Bring Down ha01 Network Adapters|-|
+|xubuntu-wan|curl vyos virtual ip twice to show ha02 taking over|curl http://10.0.17.70|
 
 ## Demo
 <Insert>
