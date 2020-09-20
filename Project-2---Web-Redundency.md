@@ -32,8 +32,8 @@
 ## Port Forwarding on vyosX(WAN) TCP/Port
 |Source Port|Destination Machine|Destination Port|
 |------------- |------------- |------------- |
-|22/tcp|web01/02|22/tcp|
-|80/tcp|web01/02|80/tcp|
+|22/tcp|web01 (10.0.5.100)|22/tcp|
+|80/tcp| ha virtual ip (10.0.6.1)|80/tcp|
 
 ## Network Ranges for Other Networks
 |Network Name|Network Range|
