@@ -96,7 +96,86 @@ Set VSphere Network Interface to OPT-Alexander
 
 `sudo netplan apply`
 
-### Keepalived
+### Keepalived Installation and Configuration
+The configuration was tweaked based on the following Guide: [Highly Available HAProxy with Keepalived](https://kifarunix.com/configure-highly-available-haproxy-with-keepalived-on-ubuntu-20-04/)
+
+`sudo apt update`
+
+`sudo apt install linux-headers-$(uname -r)`
+
+`sudo apt install -y keepalived`
+
+`sudo vim /etc/keepalived/keepalived.conf`
+
+[KeepAlived Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/ha1-keepalived.conf)
+
+`sudo systemctl enable --now keepalived`
+
+`sudo systemctl start keepalived`
+
+### HAProxy Installation and Configuration
+
+`sudo apt install -y haproxy`
+
+`sudo vim /etc/haproxy/haproxy.cfg`
+
+[HAProxy Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/ha1-haproxy.cfg)
+
+Verification of Configuration File
+`haproxy -f /etc/haproxy/haproxy.cfg -c -V`
+
+The Following Configuration is necessary to allow linux services to bind to sockets for IP addresses they currently don't have. If this is not done, HAProxy will fail to start on the secondary proxy when the primary has HAProxy already running. [Further Explanation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/load_balancer_administration/s1-initial-setup-forwarding-vsa)
+
+`sudo vim /etc/sysctl.conf`
+* net.ipv4.ip_nonlocal_bind=1
+
+`reboot`
+
+## ha2-alexander
+### Network Configuration
+Set VSphere Network Interface to OPT-Alexander
+
+`sudo vim /etc/netplan/50-cloud-init.yaml`
+
+[Netplan Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/ha2-50-cloud-init.yaml)
+
+`sudo netplan apply`
+
+### Keepalived Installation and Configuration
+The configuration was tweaked based on the following Guide: [Highly Available HAProxy with Keepalived](https://kifarunix.com/configure-highly-available-haproxy-with-keepalived-on-ubuntu-20-04/)
+
+`sudo apt update`
+
+`sudo apt install linux-headers-$(uname -r)`
+
+`sudo apt install -y keepalived`
+
+`sudo vim /etc/keepalived/keepalived.conf`
+
+[KeepAlived Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/ha2-keepalived.conf)
+
+`sudo systemctl enable --now keepalived`
+
+`sudo systemctl start keepalived`
+
+### HAProxy Installation and Configuration
+
+`sudo apt install -y haproxy`
+
+`sudo vim /etc/haproxy/haproxy.cfg`
+
+[HAProxy Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/ha2-haproxy.cfg)
+
+Verification of Configuration File
+`haproxy -f /etc/haproxy/haproxy.cfg -c -V`
+
+The Following Configuration is necessary to allow linux services to bind to sockets for IP addresses they currently don't have. If this is not done, HAProxy will fail to start on the secondary proxy when the primary has HAProxy already running. [Further Explanation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/load_balancer_administration/s1-initial-setup-forwarding-vsa)
+
+`sudo vim /etc/sysctl.conf`
+* net.ipv4.ip_nonlocal_bind=1
+
+`reboot`
+
 # Tests Ran
 |Box Running Test|Test Description|Commands Ran|
 |------------- |------------- |------------- |
