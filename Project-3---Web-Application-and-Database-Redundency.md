@@ -49,7 +49,48 @@
 ## u1-alexander.marvi
 ### Network Configuration
 Set VSphere Network Interface to LAN-Alexander
-### Database Configuration
+`sudo vim /etc/netplan/50-cloud-init.yaml`
+
+[Netplan Configuration File]()
+
+`sudo netplan apply`
+
+### Database Configuration [Documentation](https://computingforgeeks.com/how-to-setup-mariadb-galera-cluster-on-ubuntu-with-haproxy/)
+
+`sudo apt-get install software-properties-common`
+
+`sudo apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 0xF1656F24C74CD1D8`
+
+`sudo add-apt-repository "deb [arch=amd64,arm64,ppc64el] http://mariadb.mirror.liquidtelecom.com/repo/10.4/ubuntu $(lsb_release -cs) main"`
+
+`sudo apt update`
+
+`sudo apt -y install mariadb-server mariadb-client`
+
+`sudo vim /etc/mysql/mariadb.cnf`
+* character-set-server = utf8
+* character_set_server = utf8
+
+`vim /etc/mysql/mariadb.conf.d/galera.cnf`
+[Galera Configuration File]()
+
+Stop MariaDB on all 3 Boxes
+`sudo systemctl stop mariadb`
+
+`galera_new_cluster`
+
+Validate that it was added to the cluster
+`mysql -u root -p -e "show status like 'wsrep_cluster_size'"`
+
+`mysql -u root -p`
+* `CREATE DATABASE wiki`
+* `CREATE USER 'wikiuser'@'10.0.5.100' IDENTIFIED BY '<INSERT PASSWORD>';`
+* `GRANT ALL ON wiki.* TO 'wikiuser'@'10.0.5.100' IDENTIFIED BY '<INSERT PASSWORD>';`
+* `CREATE USER 'wikiuser'@'10.0.5.101' IDENTIFIED BY '<INSERT PASSWORD>';`
+* `GRANT ALL ON wiki.* TO 'wikiuser'@'10.0.5.101' IDENTIFIED BY '<INSERT PASSWORD>';`
+* `FLUSH PRIVILEGES;`
+* `EXIT;`
+
 ### keepalived Configuration
 
 `sudo apt update`
@@ -69,27 +110,54 @@ Set VSphere Network Interface to LAN-Alexander
 ## u2-alexander.marvi
 ### Network Configuration
 Set VSphere Network Interface to LAN-Alexander
+`sudo vim /etc/netplan/50-cloud-init.yaml`
+
+[Netplan Configuration File]()
+
+`sudo netplan apply`
 ### Database Configuration
 ### keepalived Configuration
 
+`sudo apt update`
+
+`sudo apt install linux-headers-$(uname -r)`
+
+`sudo apt install -y keepalived`
+
+`sudo vim /etc/keepalived/keepalived.conf`
+
+[KeepAlived Configuration File]()
+
+`sudo systemctl enable --now keepalived`
+
+`sudo systemctl start keepalived`
 
 ## u3-alexander.marvi
 ### Network Configuration
 Set VSphere Network Interface to LAN-Alexander
+`sudo vim /etc/netplan/50-cloud-init.yaml`
+
+[Netplan Configuration File]()
+
+`sudo netplan apply`
+
 ### Database Configuration
 ### keepalived Configuration
 
+`sudo apt update`
 
+`sudo apt install linux-headers-$(uname -r)`
 
+`sudo apt install -y keepalived`
 
+`sudo vim /etc/keepalived/keepalived.conf`
 
-`nmtui`
-* Hostname: web01-alexander
+[KeepAlived Configuration File]()
 
-`vim /var/www/html/index.html/index.html`
-* web01-alexander
+`sudo systemctl enable --now keepalived`
 
-`reboot`
+`sudo systemctl start keepalived`
+
 
 ## web01-alexander
 ### Wordpress Configuration
