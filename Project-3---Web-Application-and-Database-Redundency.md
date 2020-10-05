@@ -297,7 +297,7 @@ Validate that the box was added to the cluster
 |xubuntu-wan|curl vyos virtual ip twice to show roundrobin of wordpress being accessed |curl http://10.0.17.70|
 |VSphere|Bring Down web01 Network Adapters|-|
 |xubuntu-wan|curl vyos virtual ip twice to show web02 taking over wordpress|curl http://10.0.17.70|
-|xubuntu-lan|Create New Webpage|-|
+|xubuntu-lan|Create New Post in WordPress|-|
 |u1|Check Database for new entry|SELECT post_title FROM wp_posts;|
 |u2|Check Database for new entry|SELECT post_title FROM wp_posts;|
 |u3|Check Database for new entry|SELECT post_title FROM wp_posts;|
