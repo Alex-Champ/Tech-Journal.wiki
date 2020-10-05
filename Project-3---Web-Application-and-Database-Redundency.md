@@ -96,7 +96,7 @@ Validate that it was added to the cluster
 * `FLUSH PRIVILEGES;`
 * `EXIT;`
 
-### keepalived Configuration
+### keepalived Configuration [Reference](https://tecadmin.net/setup-ip-failover-on-ubuntu-with-keepalived/)
 
 `sudo apt update`
 
@@ -229,94 +229,67 @@ Validate that the box was added to the cluster
 
 `sudo systemctl start keepalived`
 
-
 ## web01-alexander
-### Wordpress Configuration
+### Install PHP 7.2 [Reference](https://linuxize.com/post/install-php-7-on-centos-7/)
+`sudo yum install epel-release yum-utils`
+
+`sudo yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
+
+`sudo yum-config-manager --enable remi-php72`
+
+`sudo yum install -y php php-mysqlnd`
+
+### Wordpress Configuration [Reference](https://www.liquidweb.com/kb/how-to-install-wordpress-on-centos-7/)
+`sudo setsebool -P httpd_can_network_connect_db on`
+
+`cd /www/var/html`
+
+`wget http://wordpress.org/latest.tar.gz`
+
+`tar -xzvf latest.tar.gz`
+
+`sudo chown -R apache:apache /var/www/html/*`
+
+`cd wordpress`
+
+`cp wp-config-sample.php wp-config.php`
+
+`vim wp-config.php`
+
+[wp-config.php]()
+
+`systemctl restart httpd`
 
 ## web02-alexander
-### Wordpress Configuration
+### Install PHP 7.2 
+`sudo yum install epel-release yum-utils`
 
+`sudo yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
 
+`sudo yum-config-manager --enable remi-php72`
 
-### Keepalived Installation and Configuration
-The configuration was tweaked based on the following Guide: [Highly Available HAProxy with Keepalived](https://kifarunix.com/configure-highly-available-haproxy-with-keepalived-on-ubuntu-20-04/)
+`sudo yum install -y php php-mysqlnd`
 
-`sudo apt update`
+### Wordpress Configuration 
+`sudo setsebool -P httpd_can_network_connect_db on`
 
-`sudo apt install linux-headers-$(uname -r)`
+`cd /www/var/html`
 
-`sudo apt install -y keepalived`
+`wget http://wordpress.org/latest.tar.gz`
 
-`sudo vim /etc/keepalived/keepalived.conf`
+`tar -xzvf latest.tar.gz`
 
-[KeepAlived Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/ha1-keepalived.conf)
+`sudo chown -R apache:apache /var/www/html/*`
 
-`sudo systemctl enable --now keepalived`
+`cd wordpress`
 
-`sudo systemctl start keepalived`
+`cp wp-config-sample.php wp-config.php`
 
-### HAProxy Installation and Configuration
+`vim wp-config.php`
 
-`sudo apt install -y haproxy`
+[wp-config.php]()
 
-`sudo vim /etc/haproxy/haproxy.cfg`
-
-[HAProxy Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/ha1-haproxy.cfg)
-
-Verification of Configuration File
-`haproxy -f /etc/haproxy/haproxy.cfg -c -V`
-
-The Following Configuration is necessary to allow linux services to bind to sockets for IP addresses they currently don't have. If this is not done, HAProxy will fail to start on the secondary proxy when the primary has HAProxy already running. [Further Explanation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/load_balancer_administration/s1-initial-setup-forwarding-vsa)
-
-`sudo vim /etc/sysctl.conf`
-* net.ipv4.ip_nonlocal_bind=1
-
-`reboot`
-
-## ha2-alexander
-### Network Configuration
-Set VSphere Network Interface to OPT-Alexander
-
-`sudo vim /etc/netplan/50-cloud-init.yaml`
-
-[Netplan Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/ha2-50-cloud-init.yaml)
-
-`sudo netplan apply`
-
-### Keepalived Installation and Configuration
-The configuration was tweaked based on the following Guide: [Highly Available HAProxy with Keepalived](https://kifarunix.com/configure-highly-available-haproxy-with-keepalived-on-ubuntu-20-04/)
-
-`sudo apt update`
-
-`sudo apt install linux-headers-$(uname -r)`
-
-`sudo apt install -y keepalived`
-
-`sudo vim /etc/keepalived/keepalived.conf`
-
-[KeepAlived Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/ha2-keepalived.conf)
-
-`sudo systemctl enable --now keepalived`
-
-`sudo systemctl start keepalived`
-
-### HAProxy Installation and Configuration
-
-`sudo apt install -y haproxy`
-
-`sudo vim /etc/haproxy/haproxy.cfg`
-
-[HAProxy Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%202%20Files/ha2-haproxy.cfg)
-
-Verification of Configuration File
-`haproxy -f /etc/haproxy/haproxy.cfg -c -V`
-
-The Following Configuration is necessary to allow linux services to bind to sockets for IP addresses they currently don't have. If this is not done, HAProxy will fail to start on the secondary proxy when the primary has HAProxy already running. [Further Explanation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/load_balancer_administration/s1-initial-setup-forwarding-vsa)
-
-`sudo vim /etc/sysctl.conf`
-* net.ipv4.ip_nonlocal_bind=1
-
-`reboot`
+`systemctl restart httpd`
 
 # Tests Ran
 |Box Running Test|Test Description|Commands Ran|
