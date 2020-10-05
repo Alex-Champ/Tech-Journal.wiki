@@ -294,13 +294,13 @@ Validate that the box was added to the cluster
 # Tests Ran
 |Box Running Test|Test Description|Commands Ran|
 |------------- |------------- |------------- |
-|xubuntu-wan|curl vyos virtual ip twice to show roundrobin |curl http://10.0.17.70|
-|VSphere|Bring Down Vyos1 Network Adapters|-|
-|xubuntu-wan|curl vyos virtual ip twice to show vyos02 taking over|curl http://10.0.17.70|
+|xubuntu-wan|curl vyos virtual ip twice to show roundrobin of wordpress being accessed |curl http://10.0.17.70|
 |VSphere|Bring Down web01 Network Adapters|-|
-|xubuntu-wan|curl vyos virtual ip twice to show web02 taking over|curl http://10.0.17.70|
-|VSphere|Bring Down ha01 Network Adapters|-|
-|xubuntu-wan|curl vyos virtual ip twice to show ha02 taking over|curl http://10.0.17.70|
+|xubuntu-wan|curl vyos virtual ip twice to show web02 taking over wordpress|curl http://10.0.17.70|
+|xubuntu-lan|Create New Webpage|-|
+|u1|Check Database for new entry|SELECT post_title FROM wp_posts;|
+|u2|Check Database for new entry|SELECT post_title FROM wp_posts;|
+|u3|Check Database for new entry|SELECT post_title FROM wp_posts;|
 
 ## Demo
 
