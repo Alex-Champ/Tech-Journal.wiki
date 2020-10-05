@@ -22,8 +22,8 @@
 |fs1|-|lan|10.0.5.7|
 |u1-3 Virtual IP|-|lan|10.0.5.150|
 |u1|-|lan|10.0.5.50|
-|u1|-|lan|10.0.5.51|
-|u1|-|lan|10.0.5.52|
+|u2|-|lan|10.0.5.51|
+|u3|-|lan|10.0.5.52|
 
 ## VRRP Group Designations
 |VRRP Group Name|Interface|VRID|
