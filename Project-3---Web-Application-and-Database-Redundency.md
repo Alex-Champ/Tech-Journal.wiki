@@ -68,6 +68,8 @@ Set VSphere Network Interface to LAN-Alexander
 `sudo apt -y install mariadb-server mariadb-client`
 
 `sudo vim /etc/mysql/mariadb.cnf`
+
+Uncomment the 2 following lines:
 * character-set-server = utf8
 * character_set_server = utf8
 
@@ -131,6 +133,8 @@ Set VSphere Network Interface to LAN-Alexander
 `sudo apt -y install mariadb-server mariadb-client`
 
 `sudo vim /etc/mysql/mariadb.cnf`
+
+Uncomment the 2 following lines:
 * character-set-server = utf8
 * character_set_server = utf8
 
@@ -188,6 +192,8 @@ Set VSphere Network Interface to LAN-Alexander
 `sudo apt -y install mariadb-server mariadb-client`
 
 `sudo vim /etc/mysql/mariadb.cnf`
+
+Uncomment the 2 following lines:
 * character-set-server = utf8
 * character_set_server = utf8
 
