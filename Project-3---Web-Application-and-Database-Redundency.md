@@ -306,3 +306,16 @@ Validate that the box was added to the cluster
 
 
 # Issues Faced
+## WordPress: Database Connection Error
+### Problem
+When attempting to configure WordPress through the web interface, a "Database Connection Error" would be returned no matter how the mysql/mariadb databases were configured. This was troubleshooted through downloading the maria-client on web01 and connecting manually, which worked, and initially had me change solutions to attempt web.js which did not end up supporting the auto-increment configurations of Galera.
+
+### Solution
+SELinux disables http connections to databases by default and it needed to be changed. This was solved by running the command `sudo setsebool -P httpd_can_network_connect_db on` to allow these connections resolving the wordpress error. 
+
+## WordPress: Dyanmic Web Content Won't Load
+### Problem
+Web Content was not properly loading from WAN within Wordpress because the dynamic content could not load as it was trying to connect to the LAN IP addresses from WAN.
+
+### Solution
+While this was investigated for a potential solution with HAProxy, it was determined that there was no viable solution without an overhaul of the entire infrastructure as the dynamic content was hard-coded with the IP addressing of web01 and web02 on the LAN network.
