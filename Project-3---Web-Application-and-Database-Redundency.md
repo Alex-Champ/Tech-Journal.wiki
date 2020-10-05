@@ -51,7 +51,7 @@
 Set VSphere Network Interface to LAN-Alexander
 `sudo vim /etc/netplan/50-cloud-init.yaml`
 
-[Netplan Configuration File]()
+[Netplan Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%203%20Files/u1-50-cloud-init.yaml)
 
 `sudo netplan apply`
 
@@ -75,7 +75,7 @@ Uncomment the 2 following lines:
 
 `vim /etc/mysql/mariadb.conf.d/galera.cnf`
 
-[Galera Configuration File]()
+[Galera Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%203%20Files/u1-galera.cnf)
 
 Stop MariaDB on all 3 Boxes
 
@@ -106,7 +106,7 @@ Validate that it was added to the cluster
 
 `sudo vim /etc/keepalived/keepalived.conf`
 
-[KeepAlived Configuration File]()
+[KeepAlived Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%203%20Files/u1-keepalived.conf)
 
 `sudo systemctl enable --now keepalived`
 
@@ -117,7 +117,7 @@ Validate that it was added to the cluster
 Set VSphere Network Interface to LAN-Alexander
 `sudo vim /etc/netplan/50-cloud-init.yaml`
 
-[Netplan Configuration File]()
+[Netplan Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%203%20Files/u2-50-cloud-init.yaml)
 
 `sudo netplan apply`
 ### Database Configuration
@@ -140,7 +140,7 @@ Uncomment the 2 following lines:
 
 `vim /etc/mysql/mariadb.conf.d/galera.cnf`
 
-[Galera Configuration File]()
+[Galera Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%203%20Files/u2-galera.cnf)
 
 Stop MariaDB on all 3 Boxes 
 
@@ -164,7 +164,7 @@ Validate that the box was added to the cluster
 
 `sudo vim /etc/keepalived/keepalived.conf`
 
-[KeepAlived Configuration File]()
+[KeepAlived Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%203%20Files/u2-keepalived.conf)
 
 `sudo systemctl enable --now keepalived`
 
@@ -175,7 +175,7 @@ Validate that the box was added to the cluster
 Set VSphere Network Interface to LAN-Alexander
 `sudo vim /etc/netplan/50-cloud-init.yaml`
 
-[Netplan Configuration File]()
+[Netplan Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%203%20Files/u3-50-cloud-init.yaml)
 
 `sudo netplan apply`
 
@@ -199,7 +199,7 @@ Uncomment the 2 following lines:
 
 `vim /etc/mysql/mariadb.conf.d/galera.cnf`
 
-[Galera Configuration File]()
+[Galera Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%203%20Files/u3-50-galera.cnf)
 
 Stop MariaDB on all 3 Boxes 
 
@@ -223,7 +223,7 @@ Validate that the box was added to the cluster
 
 `sudo vim /etc/keepalived/keepalived.conf`
 
-[KeepAlived Configuration File]()
+[KeepAlived Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%203%20Files/u3-keepalived.conf)
 
 `sudo systemctl enable --now keepalived`
 
@@ -256,7 +256,7 @@ Validate that the box was added to the cluster
 
 `vim wp-config.php`
 
-[wp-config.php]()
+[wp-config.php](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%203%20Files/web01-wp-config.php)
 
 `systemctl restart httpd`
 
@@ -287,7 +287,7 @@ Validate that the box was added to the cluster
 
 `vim wp-config.php`
 
-[wp-config.php]()
+[wp-config.php](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%203%20Files/web02-wp-config.php)
 
 `systemctl restart httpd`
 
