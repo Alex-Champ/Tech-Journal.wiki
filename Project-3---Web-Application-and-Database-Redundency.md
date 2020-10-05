@@ -55,7 +55,7 @@ Set VSphere Network Interface to LAN-Alexander
 
 `sudo netplan apply`
 
-### Database Configuration [Documentation](https://computingforgeeks.com/how-to-setup-mariadb-galera-cluster-on-ubuntu-with-haproxy/)
+### Database Configuration [Reference](https://computingforgeeks.com/how-to-setup-mariadb-galera-cluster-on-ubuntu-with-haproxy/)
 
 `sudo apt-get install software-properties-common`
 
@@ -72,14 +72,17 @@ Set VSphere Network Interface to LAN-Alexander
 * character_set_server = utf8
 
 `vim /etc/mysql/mariadb.conf.d/galera.cnf`
+
 [Galera Configuration File]()
 
 Stop MariaDB on all 3 Boxes
+
 `sudo systemctl stop mariadb`
 
 `galera_new_cluster`
 
 Validate that it was added to the cluster
+
 `mysql -u root -p -e "show status like 'wsrep_cluster_size'"`
 
 `mysql -u root -p`
@@ -116,6 +119,37 @@ Set VSphere Network Interface to LAN-Alexander
 
 `sudo netplan apply`
 ### Database Configuration
+
+`sudo apt-get install software-properties-common`
+
+`sudo apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 0xF1656F24C74CD1D8`
+
+`sudo add-apt-repository "deb [arch=amd64,arm64,ppc64el] http://mariadb.mirror.liquidtelecom.com/repo/10.4/ubuntu $(lsb_release -cs) main"`
+
+`sudo apt update`
+
+`sudo apt -y install mariadb-server mariadb-client`
+
+`sudo vim /etc/mysql/mariadb.cnf`
+* character-set-server = utf8
+* character_set_server = utf8
+
+`vim /etc/mysql/mariadb.conf.d/galera.cnf`
+
+[Galera Configuration File]()
+
+Stop MariaDB on all 3 Boxes 
+
+`sudo systemctl stop mariadb`
+
+Once u1 is validated, restart mariadb
+
+`sudo systemctl start mariadb`
+
+Validate that the box was added to the cluster
+
+`mysql -u root -p -e "show status like 'wsrep_cluster_size'"`
+
 ### keepalived Configuration
 
 `sudo apt update`
@@ -142,6 +176,37 @@ Set VSphere Network Interface to LAN-Alexander
 `sudo netplan apply`
 
 ### Database Configuration
+
+`sudo apt-get install software-properties-common`
+
+`sudo apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 0xF1656F24C74CD1D8`
+
+`sudo add-apt-repository "deb [arch=amd64,arm64,ppc64el] http://mariadb.mirror.liquidtelecom.com/repo/10.4/ubuntu $(lsb_release -cs) main"`
+
+`sudo apt update`
+
+`sudo apt -y install mariadb-server mariadb-client`
+
+`sudo vim /etc/mysql/mariadb.cnf`
+* character-set-server = utf8
+* character_set_server = utf8
+
+`vim /etc/mysql/mariadb.conf.d/galera.cnf`
+
+[Galera Configuration File]()
+
+Stop MariaDB on all 3 Boxes 
+
+`sudo systemctl stop mariadb`
+
+Once u1 is validated, restart mariadb
+
+`sudo systemctl start mariadb`
+
+Validate that the box was added to the cluster
+
+`mysql -u root -p -e "show status like 'wsrep_cluster_size'"`
+
 ### keepalived Configuration
 
 `sudo apt update`
