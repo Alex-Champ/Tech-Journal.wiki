@@ -304,6 +304,7 @@ Validate that the box was added to the cluster
 
 ## Demo
 
+https://drive.google.com/file/d/1E9ZHR4-eJpMPWnnPdlbGC6Evi1f_wWVu/view?usp=sharing
 
 # Issues Faced
 ## WordPress: Database Connection Error
