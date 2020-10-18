@@ -81,13 +81,9 @@ Configuring Wordpress
 |Host Computer|Visit AWS Instance of Wordpress using the HTTPS protocol|https://ec2-3-88-28-219.compute-1.amazonaws.com|
 |Host Computer|Log In to WordPress Using the Discord OAuth Connection|-|
 |Host Computer|Find Client ID for Discord when choosing to Log In with it|Look at Network Developer Tools|
-|Host Computer|
 
 ## Demo
 https://drive.google.com/file/d/1IzyT_nw2Y8MwbK8Q1d2wJesQAAsVfN-F/view
 
-
 # Issues Faced
-## <Insert Here>
-### Problem
-### Solution
+No Problems were faced in this lab, for one of the few times throughout my Champlain DevOPS experience, everything went without a hitch.
