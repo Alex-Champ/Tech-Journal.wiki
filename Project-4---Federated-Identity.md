@@ -54,6 +54,17 @@ Set New Root Directory for Wordpress
 ### Install and Configure Wordpress [Reference](https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-on-ubuntu-20-04-with-a-lamp-stack)
 
 Download Wordpress
+* `cd /tmp`
+* `curl -O https://wordpress.org/latest.tar.gz`
+* `tar xzvf latest.tar.gz`
+* `touch /tmp/wordpress/.htaccess`
+* `mkdir /tmp/wordpress/wp-content/upgrade`
+* `cp -a /tmp/wordpress/. /var/www/wordpress`
+
+Configuring Wordpress
+* `chown -R www-data:www-data /var/www/wordpress`
+* ``
+* ``
 * ``
 
 ### Configure Discord OAuth [Reference](https://plugins.miniorange.com/guide-to-configure-discord-as-oauth-server)
