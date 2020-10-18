@@ -66,13 +66,10 @@ Configuring Wordpress
 * `find /var/www/wordpress/ -type d -exec chmod 750 {} \;`
 * `find /var/www/wordpress/ -type f -exec chmod 640 {} \;`
 * `curl -s https://api.wordpress.org/secret-key/1.1/salt/`
-* ``
-* ``
-* ``
-/var/www/wordpress/wp-config.php
-
+* `vim /var/www/wordpress/wp-config.php` [Sanitized Version of wp-config.php]()
 
 ### Configure Discord OAuth [Reference](https://plugins.miniorange.com/guide-to-configure-discord-as-oauth-server)
+
 # Tests Ran
 |Box Running Test|Test Description|Commands Ran|
 |------------- |------------- |------------- |
