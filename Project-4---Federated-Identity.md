@@ -1,6 +1,11 @@
 ## Network Assignments
 
+AWS Hostname: https://ec2-3-88-28-219.compute-1.amazonaws.com
+
 ## Discord Public Facing Credentials
+
+Client ID: 767454615443734589
+Public Key: e7d723fcd83974ac9b4b5dc294b87d68b81b8d7d60459411db991b579c8d41c4
 
 # Configuration
 ## AWS Instance (https://ec2-3-88-28-219.compute-1.amazonaws.com)
