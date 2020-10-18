@@ -1,94 +1,62 @@
 ## Network Assignments
 
-
-## VRRP Group Designations
-|VRRP Group Name|Interface|VRID|
-| ------------- | ------------- |------------- | 
-|wangroup0|eth0|150|
-|langroup0|eth1|160|
-|optgroup0|eth2|170|
-
-## Port Forwarding on vyosX(WAN) TCP/Port
-|Source Port|Destination Machine|Destination Port|
-|------------- |------------- |------------- |
-|22/tcp|web01/02|22/tcp|
-|80/tcp|web01/02|80/tcp|
-
-## Network Ranges for Other Networks
-|Network Name|Network Range|
-|------------- |------------- |
-|OPT|10.0.6.0/24|
-|LAN|10.0.5.0/24|
-|DMZ|10.0.4.0/24|
+## Discord Public Facing Credentials
 
 # Configuration
-## vyos1-alexander.marvi
-[Vyos 1 Configuration Boot File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%201%20Files/vyos1-config.boot)
+## AWS Instance (https://ec2-3-88-28-219.compute-1.amazonaws.com)
+### Initial Configuration and Prerequisites (It is implied that the following commands were ran with root privileges)
+Install Apache
+* `apt update`
+* `apt install apache2`
 
-## vyos2-alexander.marvi
-[Vyos 2 Configuration Boot File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%201%20Files/vyos2-config.boot)
+Install and Configure MySQL
+* `apt install mysql-server`
+* `mysql_secure_installation`
+* `mysql -u root -p`
 
-## web01-alexander.marvi
-### Network Configuration
-nmtui
-* Address: 10.0.5.100/24
-* Gateway: 10.0.5.1
-* DNS Servers: 10.0.5.1
+Within MySQL
+* `CREATE DATABASE wordpress DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;`
+* `CREATE USER 'wordpressuser'@'%' IDENTIFIED WITH mysql_native_password BY 'password';`
+* `GRANT ALL ON wordpress.* TO 'wordpressuser'@'%';`
+* `FLUSH PRIVILEGES;`
+* `EXIT;`
 
-systemctl restart NetworkManager
+Install PHP
+* `apt install php libapache2-mod-php php-mysql php-curl php-gd php-mbstring php-xml php-xmlrpc php-soap php-intl php-zip`
 
-### MFA Configuration (Duo)
-Create an account on Duo's admin panel
-* https://admin.duosecurity.com/login?next=%2F
+Validate PHP Version
+* `php -v`
 
-Install Dependencies
-* yum install openssl-devel
-* yum groupinstall "Development Tools"
+Create Self Signed SSL Certificate
+* `openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/apache-selfsigned.key -out /etc/ssl/certs/apache-selfsigned.crt`
+* `vim /etc/apache2/conf-available/ssl-params.conf` [ssl-params.conf]()
+* `vim /etc/apache2/sites-available/default-ssl.conf` [default-ssl.conf]()
+* `vim /etc/apache2/sites-available/000-default.conf` [000-default.conf]()
 
-Install and Compile Duo
-* wget https://dl.duosecurity.com/duo_unix-latest.tar.gz
-* tar zxf duo_unix-latest.tar.gz
-* cd duo_unix-1.11.4
-* ./configure --prefix=/usr && make && sudo make install
+Firewall Modifications
+* `ufw allow 'Apache Full'`
 
-Fill out Integration Key(ikey), Secret Key, and API Hostname in login_duo.conf
-[Duo Login Configuration File (Sanitized of Creds)](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%201%20Files/web01-login_duo.conf)
+mod_ssl configurations
+* `a2enmod ssl`
+* `a2enmod headers`
+* `a2ensite default-ssl`
+* `a2enconf ssl-params`
+* `a2enmod rewrite`
 
-Register the phone to web01 by following the link provided with the following command
-* /usr/sbin/login_duo
+Test and Apply Changes
+* `apache2ctl configtest`
+* `systemctl restart apache2`
 
-Add the following line to sshd_config to force MFA
-* ForceCommand /usr/sbin/login_duo
+Set New Root Directory for Wordpress
+* `mkdir /var/www/wordpress`
+* `vim /etc/apache2/sites-available/wordpress.conf` [wordpress.conf]()
 
-### SSHD Configuration
-Disabled RootLogin and Forced Duo to Run whenever a login attempt is made
-[SSH Configuration File](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%201%20Files/web01-sshd_config)
+### Install and Configure Wordpress [Reference](https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-on-ubuntu-20-04-with-a-lamp-stack)
 
-Create a new user as an alternative login to root since it was disabled
-* useradd alex
-* passwd alex
+Download Wordpress
+* ``
 
-### Web Server Configuration
-* yum install -y httpd
-* systemctl enable httpd
-* systemctl start httpd
-
-## xbuntu-wan-alexander.marvi
-### Network Configuration
-nmtui
-* IP Address: 10.0.17.30
-* Gateway: 10.0.17.2
-* DNS Server: 10.0.17.2
-
-systemctl restart NetworkManager
-## xubuntu-lan-alexander.marvi
-### Network Configuration
-nmtui
-* IP Address: 10.0.5.6
-* Gateway: 10.0.5.1
-* DNS Server: 10.0.5.1
-
-systemctl restart NetworkManager
+### Configure Discord OAuth [Reference](https://plugins.miniorange.com/guide-to-configure-discord-as-oauth-server)
 # Tests Ran
 |Box Running Test|Test Description|Commands Ran|
 |------------- |------------- |------------- |
