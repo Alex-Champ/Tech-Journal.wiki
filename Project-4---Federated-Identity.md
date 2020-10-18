@@ -34,9 +34,9 @@ Validate PHP Version
 
 Create Self Signed SSL Certificate
 * `openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/apache-selfsigned.key -out /etc/ssl/certs/apache-selfsigned.crt`
-* `vim /etc/apache2/conf-available/ssl-params.conf` [ssl-params.conf]()
-* `vim /etc/apache2/sites-available/default-ssl.conf` [default-ssl.conf]()
-* `vim /etc/apache2/sites-available/000-default.conf` [000-default.conf]()
+* `vim /etc/apache2/conf-available/ssl-params.conf` [ssl-params.conf](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%204%20Files/ssl-params.conf)
+* `vim /etc/apache2/sites-available/default-ssl.conf` [default-ssl.conf](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%204%20Files/default-ssl.conf)
+* `vim /etc/apache2/sites-available/000-default.conf` [000-default.conf](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%204%20Files/000-default.conf)
 
 Firewall Modifications
 * `ufw allow 'Apache Full'`
@@ -54,7 +54,7 @@ Test and Apply Changes
 
 Set New Root Directory for Wordpress
 * `mkdir /var/www/wordpress`
-* `vim /etc/apache2/sites-available/wordpress.conf` [wordpress.conf]()
+* `vim /etc/apache2/sites-available/wordpress.conf` [wordpress.conf](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%204%20Files/wordpress.conf)
 
 ### Install and Configure Wordpress [Reference](https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-on-ubuntu-20-04-with-a-lamp-stack)
 
@@ -71,7 +71,7 @@ Configuring Wordpress
 * `find /var/www/wordpress/ -type d -exec chmod 750 {} \;`
 * `find /var/www/wordpress/ -type f -exec chmod 640 {} \;`
 * `curl -s https://api.wordpress.org/secret-key/1.1/salt/`
-* `vim /var/www/wordpress/wp-config.php` [Sanitized Version of wp-config.php]()
+* `vim /var/www/wordpress/wp-config.php` [Sanitized Version of wp-config.php](https://github.com/Alex-Champ/Tech-Journal/blob/master/Project%204%20Files/wp-config.php)
 
 ### Configure Discord OAuth [Reference](https://plugins.miniorange.com/guide-to-configure-discord-as-oauth-server)
 
