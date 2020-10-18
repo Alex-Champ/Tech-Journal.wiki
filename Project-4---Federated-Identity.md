@@ -63,9 +63,14 @@ Download Wordpress
 
 Configuring Wordpress
 * `chown -R www-data:www-data /var/www/wordpress`
+* `find /var/www/wordpress/ -type d -exec chmod 750 {} \;`
+* `find /var/www/wordpress/ -type f -exec chmod 640 {} \;`
+* `curl -s https://api.wordpress.org/secret-key/1.1/salt/`
 * ``
 * ``
 * ``
+/var/www/wordpress/wp-config.php
+
 
 ### Configure Discord OAuth [Reference](https://plugins.miniorange.com/guide-to-configure-discord-as-oauth-server)
 # Tests Ran
