@@ -9,8 +9,8 @@ Public Key: e7d723fcd83974ac9b4b5dc294b87d68b81b8d7d60459411db991b579c8d41c4
 
 # Configuration
 ## AWS Instance (https://ec2-3-88-28-219.compute-1.amazonaws.com)
-### Initial Configuration and Prerequisites (It is implied that the following commands were ran with root privileges)
-Install Apache
+### Initial Configuration and Prerequisites (The following commands were ran with root privileges) [Reference 1](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-20-04) [Reference 2](https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-18-04)
+Install Apache 
 * `apt update`
 * `apt install apache2`
 
