@@ -61,23 +61,37 @@ Create ldap-renewservercert.txt__________________________
 Reload the active directory SSL Certificate
 * `ldifde -i -f ldap-renewservercert.txt`
 
-## Installing and Configuring 
+## Installing and Configuring Apache Directory Studio [Website](https://directory.apache.org/studio/)
 
+Visit and install the Linux version of Apache Directory Studio [Download](https://directory.apache.org/studio/download/download-linux.html)
 
+Launch the Program from the terminal
+* `./ApacheDirectoryStudio`
 
+Select LDAP -> New LDAP Connection and fill in the following details
 
+Page 1:
+- Hostname: ad01-alexander@alexander.local
+- Port: 636
+- Encryption Method SSL Encryption
+    - Add client.crt through the Certificate Validation Link
+
+Page 2:
+- Bind DN or user: alexander.marvi-adm
+- Password: <Insert User Passworda>
+
+Page 3-5:
+
+Default Configurations -> Finish
 
 
 # Tests Ran
 |Box Running Test|Test Description|Commands Ran|
 |------------- |------------- |------------- |
-|xubuntu-wan|curl vyos virtual ip twice to show roundrobin of wordpress being accessed |curl http://10.0.17.70|
-|VSphere|Bring Down web01 Network Adapters|-|
-|xubuntu-wan|curl vyos virtual ip twice to show web02 taking over wordpress|curl http://10.0.17.70|
-|xubuntu-lan|Create New Post in WordPress|-|
-|u1|Check Database for new entry|SELECT post_title FROM wp_posts;|
-|u2|Check Database for new entry|SELECT post_title FROM wp_posts;|
-|u3|Check Database for new entry|SELECT post_title FROM wp_posts;|
+|xubuntu-lan|Start Wireshark Capture|-|
+|xubuntu-lan|Connect to LDAP over port 389/tcp|-|
+|xubuntu-lan|Connect to LDAPS over port 636/tcp|-|
+|xubuntu-lan|Compare the transparency of passwords across each connection|-|
 
 ## Demo
 
@@ -87,7 +101,9 @@ Reload the active directory SSL Certificate
 ## LDAP is a default component of ADDS
 ### Problem
 
+When attempting to create a new instance of LDAP on ad01-alexander@alexander.local, the ports 389 and 636 were not able to be assigned to the new instance, because they were already in use.
 
 ### Solution
-https://serverfault.com/questions/294191/is-my-ad-already-an-ldap-server
+
+Upon further research it was found that ADDS instantly spins up its own instance of LDAP which was using those ports.[Reference](https://serverfault.com/questions/294191/is-my-ad-already-an-ldap-server)
 
