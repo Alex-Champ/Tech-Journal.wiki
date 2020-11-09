@@ -71,7 +71,7 @@ Launch the Program from the terminal
 Select LDAP -> New LDAP Connection and fill in the following details
 
 Page 1:
-- Hostname: ad01-alexander@alexander.local
+- Hostname: ad01-alexander@alexander[.]local
 - Port: 636
 - Encryption Method SSL Encryption
     - Add client.crt through the Certificate Validation Link
@@ -101,7 +101,7 @@ Default Configurations -> Finish
 ## LDAP is a default component of ADDS
 ### Problem
 
-When attempting to create a new instance of LDAP on ad01-alexander@alexander.local, the ports 389 and 636 were not able to be assigned to the new instance, because they were already in use.
+When attempting to create a new instance of LDAP on ad01-alexander@alexander[.]local, the ports 389 and 636 were not able to be assigned to the new instance, because they were already in use.
 
 ### Solution
 
