@@ -37,12 +37,12 @@ Create the Root Certificate
 Import Root Certificate
 * `Manage Computer Certificates -> Trusted Root Certification Authorities\Certificates`
 
-Create Client Certificate by writing [requests.inf]__________________________ then running the following command
+Create Client Certificate by writing [requests.inf](https://github.com/Alex-Champ/Tech-Journal/blob/master/LDAP%20Security%20Lab%20Files/requests.inf) then running the following command
 * `certreq -new request.inf client.csr`
 
 ### xubuntu-lan
 
-Create [v3text.txt]_______________
+Create [v3text.txt](https://github.com/Alex-Champ/Tech-Journal/blob/master/LDAP%20Security%20Lab%20Files/v3ext.txt)
 
 Generate the Client Certificate 
 * `openssl x509 -req -days 3650 -in client.csr -CA ca.crt -CAkey ca.key -extfile v3ext.txt -set_serial 01 -out client.crt`
@@ -56,7 +56,7 @@ Verify that the client certificate generated is valid
 Import Client Certificate
 * `certreq -accept client.crt`
 
-Create ldap-renewservercert.txt__________________________ 
+Create [ldap-renewservercert.txt](https://github.com/Alex-Champ/Tech-Journal/blob/master/LDAP%20Security%20Lab%20Files/ldap-renewservercert.txt) 
 
 Reload the active directory SSL Certificate
 * `ldifde -i -f ldap-renewservercert.txt`
