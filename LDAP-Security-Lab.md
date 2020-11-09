@@ -105,5 +105,5 @@ When attempting to create a new instance of LDAP on ad01-alexander@alexander.loc
 
 ### Solution
 
-Upon further research it was found that ADDS instantly spins up its own instance of LDAP which was using those ports.[Reference](https://serverfault.com/questions/294191/is-my-ad-already-an-ldap-server)
+Upon further research it was found that ADDS instantly spins up its own instance of LDAP which was using those ports.[Reference](https://serverfault.com/questions/294191/is-my-ad-already-an-ldap-server) This simplified the whole lab as a new instance did not even have to be created.
 
